@@ -8,13 +8,32 @@ void setUp() {
 void tearDown() {
 }
 
+void test_push_back() {
+    Vec v;
+    if (vec_init(&v) != VEC_OK) {
+        TEST_FAIL_MESSAGE("Failed to create vec.");
+    }
+    for (int n = 0; n < 1000000; ++n) {
+        if (vec_push(&v, n) != VEC_OK) {
+            TEST_FAIL_MESSAGE("Failed to push 100000 integers.");
+        }
+    }
+    if (vec_destroy(&v) != VEC_OK) {
+        TEST_FAIL_MESSAGE("Failed to destroy vector.");
+    }
+    if (v.ptr != NULL) {
+        TEST_FAIL_MESSAGE("Pointer wasn't set to NULL.");
+    }
+    if (v.length != 0) {
+        TEST_FAIL_MESSAGE("Length wasn't zeroed out.");
+    }
+    if (v.capacity != 0) {
+        TEST_FAIL_MESSAGE("Capacity wasn't zeroed out.");
+    }
+}
+
 int main() {
     UNITY_BEGIN();
-    Vec v = {
-        .length = 5,
-        .capacity = 10,
-        .ptr = (void*) 0xDEADBEEF,
-    };
-    vec_print(&v);
+    RUN_TEST(test_push_back);
     return UNITY_END();
 }
